@@ -4,7 +4,7 @@ ETF selection, risk profiling and portfolio optimization for the **Robo-Kit** AI
 (group assignment, Q4: portfolio optimization, plus the API behind the Q5 chat prototype).
 
 The API turns what a client tells the chat ("I'm 62, retiring in 3 years, and the 2022 drop scared me")
-into a risk level, a small diversified basket of Canadian-listed ETFs, optimal weights, a plain-English
+into a risk level, a small diversified basket of Canadian-listed ETFs, optimal weights, an
 explanation and a range of possible outcomes. It also serves the Task 1 ETF education content.
 
 > Educational prototype, not personal financial advice.

@@ -1,0 +1,1337 @@
+{
+  "health": {
+    "status": 200,
+    "request": null,
+    "response": {
+      "status": "ok",
+      "funds": 100,
+      "eligible_funds": 99,
+      "data_as_of": "2026-10-31"
+    }
+  },
+  "assumptions": {
+    "status": 200,
+    "request": null,
+    "response": {
+      "expected_returns": "CAPM: risk-free rate + beta x market premium",
+      "market_proxy": "XAW.TO",
+      "risk_free_source": "3-month Government of Canada T-bill yield (Bank of Canada V122531, monthly)",
+      "risk_free_basis": "latest",
+      "risk_free_rate": 0.0253,
+      "risk_free_average_over_data": 0.0314,
+      "scenarios": {
+        "long_run": {
+          "label": "Scenario (a): long-run market premium",
+          "market_premium": 0.05
+        },
+        "historical": {
+          "label": "Scenario (b): market premium measured over the data window",
+          "market_premium": 0.0929
+        }
+      },
+      "default_scenario": "long_run",
+      "history_blend": 0.0,
+      "covariance": "Ledoit-Wolf shrinkage on the basket's common window",
+      "min_common_months": 36,
+      "lookalike_correlation": 0.98,
+      "data_as_of": "2026-10-31"
+    }
+  },
+  "risk_levels": {
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "key": "high",
+        "label": "Cautious",
+        "description": "Stability first. Mostly bonds and cash, with a smaller share in stocks.",
+        "risk_aversion": 11.2,
+        "target_equity": 0.3,
+        "equity_min": 0.2,
+        "equity_max": 0.4,
+        "min_defensive": 0.55,
+        "max_weight": 0.4,
+        "max_sector_theme": 0.0,
+        "max_commodity": 0.05,
+        "max_real_estate": 0.05,
+        "max_cash": 0.25,
+        "slots": [
+          "ca_equity",
+          "us_equity",
+          "intl_equity",
+          "ca_bonds",
+          "global_bonds",
+          "inflation_bonds",
+          "cash"
+        ]
+      },
+      {
+        "key": "mid",
+        "label": "Balanced",
+        "description": "Growth with a meaningful cushion of bonds.",
+        "risk_aversion": 6.1,
+        "target_equity": 0.6,
+        "equity_min": 0.5,
+        "equity_max": 0.7,
+        "min_defensive": 0.25,
+        "max_weight": 0.35,
+        "max_sector_theme": 0.1,
+        "max_commodity": 0.1,
+        "max_real_estate": 0.1,
+        "max_cash": 0.1,
+        "slots": [
+          "ca_equity",
+          "us_equity",
+          "intl_equity",
+          "em_equity",
+          "ca_bonds",
+          "global_bonds",
+          "cash"
+        ]
+      },
+      {
+        "key": "low",
+        "label": "Adventurous",
+        "description": "Long-term growth, comfortable with large swings.",
+        "risk_aversion": 4.1,
+        "target_equity": 0.9,
+        "equity_min": 0.8,
+        "equity_max": 0.97,
+        "min_defensive": 0.03,
+        "max_weight": 0.35,
+        "max_sector_theme": 0.2,
+        "max_commodity": 0.1,
+        "max_real_estate": 0.15,
+        "max_cash": 0.05,
+        "slots": [
+          "ca_equity",
+          "us_equity",
+          "intl_equity",
+          "em_equity",
+          "ca_bonds"
+        ]
+      }
+    ]
+  },
+  "personas": {
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "key": "pensioner",
+        "label": "Pensioner / retiree",
+        "description": "Retired, drawing income from savings, protecting what they have.",
+        "prefill": {
+          "horizon": "3to7",
+          "withdrawals": "some",
+          "income": "none",
+          "goal": "income"
+        },
+        "filters": {
+          "exclude_sector_theme": true
+        },
+        "extra_slots": [
+          "income_equity"
+        ],
+        "always_ask": [
+          "drop_reaction",
+          "range_choice"
+        ]
+      },
+      {
+        "key": "pre_retiree",
+        "label": "Pre-retiree (55 to 65)",
+        "description": "Retiring within about 10 years, starting to protect savings.",
+        "prefill": {
+          "horizon": "7to15",
+          "withdrawals": "none",
+          "income": "steady",
+          "goal": "balanced"
+        },
+        "filters": {},
+        "extra_slots": [
+          "inflation_bonds"
+        ],
+        "always_ask": [
+          "drop_reaction",
+          "range_choice"
+        ]
+      }
+    ]
+  },
+  "risk_questions": {
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "horizon",
+        "group": "capacity",
+        "text": "When do you expect to need most of this money?",
+        "why": "Money needed soon has little time to recover from a fall.",
+        "options": [
+          {
+            "value": "lt3",
+            "label": "In less than 3 years"
+          },
+          {
+            "value": "3to7",
+            "label": "In 3 to 7 years"
+          },
+          {
+            "value": "7to15",
+            "label": "In 7 to 15 years"
+          },
+          {
+            "value": "gt15",
+            "label": "In more than 15 years"
+          }
+        ]
+      },
+      {
+        "id": "withdrawals",
+        "group": "capacity",
+        "text": "Will you need to take money out regularly, for example to cover living costs?",
+        "why": "Regular withdrawals mean selling, sometimes at a bad moment.",
+        "options": [
+          {
+            "value": "most",
+            "label": "Yes, most of it"
+          },
+          {
+            "value": "some",
+            "label": "Yes, some of it"
+          },
+          {
+            "value": "none",
+            "label": "No"
+          }
+        ]
+      }
+    ]
+  },
+  "risk_profile": {
+    "status": 200,
+    "request": {
+      "answers": {
+        "horizon": "gt15",
+        "withdrawals": "none",
+        "emergency_fund": "gte3m",
+        "income": "steady",
+        "drop_reaction": "sell_all",
+        "range_choice": "d",
+        "goal": "growth",
+        "experience": "some"
+      }
+    },
+    "response": {
+      "complete": true,
+      "answers": {
+        "horizon": "gt15",
+        "withdrawals": "none",
+        "emergency_fund": "gte3m",
+        "income": "steady",
+        "drop_reaction": "sell_all",
+        "range_choice": "d",
+        "goal": "growth",
+        "experience": "some"
+      },
+      "missing_fields": [],
+      "next_question": null,
+      "level": "mid",
+      "label": "Balanced",
+      "capacity_score": 9,
+      "willingness_score": 7,
+      "capacity_level": "low",
+      "willingness_level": "mid",
+      "overrides": [],
+      "contradictions": [
+        "You'd like growth, but a big fall would be hard to sit through. Which matters more to you?"
+      ],
+      "confirmation_text": "Your answers suggest a balanced approach. For $10,000, a typical year might end between about $10,005 and $11,193. In a bad year (1 in 20) it could fall to around $9,200. Does that feel right? You can choose to be more cautious if you prefer.",
+      "errors": []
+    }
+  },
+  "risk_profile_partial": {
+    "status": 200,
+    "request": {
+      "answers": {
+        "horizon": "7to15"
+      }
+    },
+    "response": {
+      "complete": false,
+      "answers": {
+        "horizon": "7to15"
+      },
+      "missing_fields": [
+        "withdrawals",
+        "emergency_fund",
+        "income",
+        "drop_reaction",
+        "range_choice",
+        "goal",
+        "experience"
+      ],
+      "next_question": {
+        "id": "withdrawals",
+        "group": "capacity",
+        "text": "Will you need to take money out regularly, for example to cover living costs?",
+        "why": "Regular withdrawals mean selling, sometimes at a bad moment.",
+        "options": [
+          {
+            "value": "most",
+            "label": "Yes, most of it"
+          },
+          {
+            "value": "some",
+            "label": "Yes, some of it"
+          },
+          {
+            "value": "none",
+            "label": "No"
+          }
+        ]
+      },
+      "level": null,
+      "label": null,
+      "capacity_score": null,
+      "willingness_score": null,
+      "capacity_level": null,
+      "willingness_level": null,
+      "overrides": [],
+      "contradictions": [],
+      "confirmation_text": null,
+      "errors": []
+    }
+  },
+  "etfs": {
+    "status": 200,
+    "request": null,
+    "response": {
+      "count": 3,
+      "etfs": [
+        {
+          "ticker": "XSEM.TO",
+          "name": "iShares ESG Aware MSCI Emerging Markets Index ETF",
+          "issuer": "iShares (BlackRock)",
+          "asset_class": "Equity",
+          "asset_subclass": "Equity",
+          "region": "Emerging",
+          "sector_focus": "Diversified",
+          "theme_tags": "No specific theme",
+          "strategy_tags": "ESG",
+          "management_style": "Passive",
+          "trading_ccy": "CAD",
+          "hedge_policy": "Unhedged (likely)",
+          "expense_ratio": 0.0034,
+          "expense_ratio_basis": "Source file; metric and date unconfirmed",
+          "aum_usd_m": 4557.2,
+          "yield_12m": 0.0147,
+          "vol_ann": 0.1605,
+          "vol_bucket": "High",
+          "n_months": 60,
+          "top_sector": "Technology",
+          "stock_share": 0.9942,
+          "optimizer_eligible": "Yes",
+          "eligibility_reason": "eligible",
+          "equity_exposure": 0.9942,
+          "lookalike_group": "IEMG",
+          "data_warnings": []
+        }
+      ]
+    }
+  },
+  "etf": {
+    "status": 200,
+    "request": null,
+    "response": {
+      "ticker": "XIC.TO",
+      "name": "iShares Core S&P/TSX Capped Composite Index ETF",
+      "issuer": "iShares (BlackRock)",
+      "asset_class": "Equity",
+      "asset_subclass": "Equity",
+      "region": "Canada",
+      "sector_focus": "Diversified",
+      "theme_tags": "No specific theme",
+      "strategy_tags": "Broad index",
+      "management_style": "Passive",
+      "trading_ccy": "CAD",
+      "hedge_policy": "Not stated",
+      "expense_ratio": 0.0006,
+      "expense_ratio_basis": "Issuer MER (supplement, checked 2026-11-09)",
+      "aum_usd_m": 26282.59,
+      "yield_12m": null,
+      "vol_ann": 0.1234,
+      "vol_bucket": "Medium",
+      "n_months": 60,
+      "top_sector": "Financial Services",
+      "stock_share": 0.998,
+      "optimizer_eligible": "Yes",
+      "eligibility_reason": "eligible",
+      "equity_exposure": 0.998,
+      "lookalike_group": "VCN.TO",
+      "data_warnings": []
+    }
+  },
+  "building_blocks": {
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "key": "ca_equity",
+        "label": "Canadian equity"
+      },
+      {
+        "key": "us_equity",
+        "label": "US equity"
+      },
+      {
+        "key": "intl_equity",
+        "label": "International developed equity"
+      },
+      {
+        "key": "em_equity",
+        "label": "Emerging markets equity"
+      },
+      {
+        "key": "income_equity",
+        "label": "Dividend income equity"
+      },
+      {
+        "key": "ca_bonds",
+        "label": "Canadian bonds"
+      },
+      {
+        "key": "global_bonds",
+        "label": "Global bonds (CAD-hedged)"
+      },
+      {
+        "key": "inflation_bonds",
+        "label": "Inflation-linked bonds"
+      },
+      {
+        "key": "short_bonds",
+        "label": "Short-term bonds (CAD)"
+      },
+      {
+        "key": "cash",
+        "label": "Cash (CAD)"
+      }
+    ]
+  },
+  "suggest": {
+    "status": 200,
+    "request": {
+      "risk_level": "cautious",
+      "persona": "pensioner"
+    },
+    "response": {
+      "tickers": [
+        "VCN.TO",
+        "QUU.TO",
+        "XEF.TO",
+        "VAB.TO",
+        "VBU.NE",
+        "XSTH.TO",
+        "CASH.TO",
+        "ZWH.TO"
+      ],
+      "picks": [
+        {
+          "slot": "ca_equity",
+          "slot_label": "Canadian equity",
+          "ticker": "VCN.TO",
+          "name": "Vanguard FTSE Canada All Cap Index ETF",
+          "expense_ratio": 0.0005,
+          "reason": "Best of 3 candidates: index fund, 60 months of history, fee 0.05%."
+        },
+        {
+          "slot": "us_equity",
+          "slot_label": "US equity",
+          "ticker": "QUU.TO",
+          "name": "Mackenzie US Large Cap Equity Index ETF",
+          "expense_ratio": 0.0007,
+          "reason": "Best of 14 candidates: index fund, 60 months of history, fee 0.07%."
+        }
+      ],
+      "skipped_slots": [],
+      "candidates_considered": 91
+    }
+  },
+  "optimize": {
+    "status": 200,
+    "request": {
+      "tickers": [
+        "XIC.TO",
+        "XAW.TO",
+        "ZAG.TO",
+        "CASH.TO"
+      ],
+      "risk_level": "balanced",
+      "amount": 10000
+    },
+    "response": {
+      "risk_level": {
+        "key": "mid",
+        "label": "Balanced",
+        "risk_aversion": 6.1
+      },
+      "weights": {
+        "XAW.TO": 0.35,
+        "ZAG.TO": 0.35,
+        "XIC.TO": 0.2,
+        "CASH.TO": 0.1
+      },
+      "holdings": [
+        {
+          "ticker": "XAW.TO",
+          "name": "iShares Core MSCI All Country World ex Canada Index ETF",
+          "asset_class": "Equity",
+          "weight": 0.35,
+          "amount": 3500.0,
+          "expected_return": 0.0753,
+          "volatility": 0.1178,
+          "beta": 1.0,
+          "risk_contribution": 0.4976,
+          "expense_ratio": 0.0022
+        },
+        {
+          "ticker": "ZAG.TO",
+          "name": "BMO Aggregate Bond Index ETF",
+          "asset_class": "Fixed Income",
+          "weight": 0.35,
+          "amount": 3500.0,
+          "expected_return": 0.0418,
+          "volatility": 0.0633,
+          "beta": 0.33,
+          "risk_contribution": 0.2255,
+          "expense_ratio": 0.0009
+        }
+      ],
+      "asset_class_mix": {
+        "Equity": 0.55,
+        "Fixed Income": 0.35,
+        "Cash": 0.1
+      },
+      "metrics": {
+        "expected_return": 0.0567,
+        "volatility": 0.0779,
+        "sharpe_ratio": 0.402,
+        "equity_share": 0.5476,
+        "bonds_and_cash_share": 0.45,
+        "weighted_fee": 0.0013,
+        "bad_year_return": -0.0715
+      },
+      "explanation": [
+        "For a balanced profile, the portfolio holds about 55% in stocks and 45% in bonds and cash.",
+        "Largest positions: iShares Core MSCI All Country World ex Canada Index ETF (XAW.TO) 35%, BMO Aggregate Bond Index ETF (ZAG.TO) 35%, iShares Core S&P/TSX Capped Composite Index ETF (XIC.TO) 20%.",
+        "Expected long-run return is about 5.7% a year, with typical yearly swings (volatility) of about 7.8%.",
+        "The average fee across the portfolio is 0.13% a year, already included in the returns."
+      ],
+      "warnings": [
+        "Limit reached: XAW.TO is at the 35% per-fund cap.",
+        "Limit reached: ZAG.TO is at the 35% per-fund cap."
+      ],
+      "removed_duplicates": [],
+      "suggestions": [],
+      "data": {
+        "months_used": 59,
+        "window_start": "2021-12-31",
+        "window_end": "2026-10-31",
+        "risk_free_rate": 0.0253,
+        "risk_free_source": "3-month Government of Canada T-bill yield (Bank of Canada V122531)",
+        "scenario": "long_run",
+        "scenario_label": "Scenario (a): long-run market premium",
+        "market_premium": 0.05,
+        "data_as_of": "2026-10-31"
+      },
+      "outcomes": {
+        "amount": 10000.0,
+        "headline_model": "historical",
+        "headline": {
+          "typical_range_one_year": [
+            9253.68,
+            12027.91
+          ],
+          "bad_year_value": 9253.68,
+          "chance_of_loss_one_year": 0.2475,
+          "text": "For $10,000, a typical year might end between $9,254 and $12,028 (90% of simulated years). The chance of losing money over one year is about 25%."
+        },
+        "models": {
+          "normal": {
+            "one_year_return": {
+              "p5": -0.0728,
+              "p25": 0.0001,
+              "p50": 0.0529,
+              "p75": 0.1103,
+              "p95": 0.1981
+            },
+            "chance_of_loss_one_year": 0.2496,
+            "chance_below_start_at_horizon": 0.2496,
+            "fan_chart": [
+              {
+                "year": 1,
+                "p5": 9271.73,
+                "p25": 10000.51,
+                "p50": 10529.47,
+                "p75": 11102.66,
+                "p95": 11981.01
+              }
+            ],
+            "horizon_years": 1
+          },
+          "historical": {
+            "one_year_return": {
+              "p5": -0.0746,
+              "p25": 0.0007,
+              "p50": 0.0563,
+              "p75": 0.1127,
+              "p95": 0.2028
+            },
+            "chance_of_loss_one_year": 0.2475,
+            "chance_below_start_at_horizon": 0.2475,
+            "fan_chart": [
+              {
+                "year": 1,
+                "p5": 9253.68,
+                "p25": 10007.03,
+                "p50": 10562.88,
+                "p75": 11127.0,
+                "p95": 12027.91
+              }
+            ],
+            "horizon_years": 1
+          }
+        },
+        "paths": 10000
+      }
+    }
+  },
+  "simulate": {
+    "status": 200,
+    "request": {
+      "weights": {
+        "XIC.TO": 0.25,
+        "XAW.TO": 0.35,
+        "ZAG.TO": 0.4
+      },
+      "years": 5,
+      "amount": 10000
+    },
+    "response": {
+      "amount": 10000.0,
+      "headline_model": "historical",
+      "headline": {
+        "typical_range_one_year": [
+          9154.07,
+          12187.16
+        ],
+        "bad_year_value": 9154.07,
+        "chance_of_loss_one_year": 0.259,
+        "text": "For $10,000, a typical year might end between $9,154 and $12,187 (90% of simulated years). The chance of losing money over one year is about 26%."
+      },
+      "models": {
+        "normal": {
+          "one_year_return": {
+            "p5": -0.0779,
+            "p25": -0.0008,
+            "p50": 0.0569,
+            "p75": 0.1191,
+            "p95": 0.2139
+          },
+          "chance_of_loss_one_year": 0.2525,
+          "chance_below_start_at_horizon": 0.0685,
+          "fan_chart": [
+            {
+              "year": 1,
+              "p5": 9220.51,
+              "p25": 9991.79,
+              "p50": 10568.97,
+              "p75": 11190.87,
+              "p95": 12138.99
+            },
+            {
+              "year": 2,
+              "p5": 9193.08,
+              "p25": 10306.84,
+              "p50": 11185.29,
+              "p75": 12093.23,
+              "p95": 13578.94
+            }
+          ],
+          "horizon_years": 5
+        },
+        "historical": {
+          "one_year_return": {
+            "p5": -0.0846,
+            "p25": -0.0027,
+            "p50": 0.0596,
+            "p75": 0.1237,
+            "p95": 0.2187
+          },
+          "chance_of_loss_one_year": 0.259,
+          "chance_below_start_at_horizon": 0.0698,
+          "fan_chart": [
+            {
+              "year": 1,
+              "p5": 9154.07,
+              "p25": 9972.84,
+              "p50": 10595.62,
+              "p75": 11237.03,
+              "p95": 12187.16
+            },
+            {
+              "year": 2,
+              "p5": 9112.56,
+              "p25": 10328.77,
+              "p50": 11204.17,
+              "p75": 12157.81,
+              "p95": 13669.2
+            }
+          ],
+          "horizon_years": 5
+        }
+      },
+      "paths": 10000
+    }
+  },
+  "backtest": {
+    "status": 200,
+    "request": {
+      "risk_level": "balanced"
+    },
+    "response": {
+      "test_period": {
+        "start": "2024-12",
+        "end": "2026-10",
+        "months": 23
+      },
+      "train_months": 36,
+      "rebalance_every_months": 3,
+      "scenario": "long_run",
+      "risk_free_rate": 0.025,
+      "results": {
+        "Optimizer": {
+          "annual_return": 0.0952,
+          "annual_volatility": 0.0683,
+          "sharpe_ratio": 1.0262,
+          "max_drawdown": -0.0383,
+          "total_return": 0.1904,
+          "growth_of_10000": [
+            {
+              "month": "2024-12",
+              "value": 9915.18
+            },
+            {
+              "month": "2025-01",
+              "value": 10166.12
+            },
+            {
+              "month": "2025-02",
+              "value": 10165.51
+            }
+          ]
+        },
+        "60/40 (XIC, XAW, ZAG)": {
+          "annual_return": 0.109,
+          "annual_volatility": 0.0681,
+          "sharpe_ratio": 1.2325,
+          "max_drawdown": -0.0352,
+          "total_return": 0.2194,
+          "growth_of_10000": [
+            {
+              "month": "2024-12",
+              "value": 9885.85
+            },
+            {
+              "month": "2025-01",
+              "value": 10152.6
+            },
+            {
+              "month": "2025-02",
+              "value": 10146.13
+            }
+          ]
+        },
+        "VBAL (balanced fund)": {
+          "annual_return": 0.1024,
+          "annual_volatility": 0.0697,
+          "sharpe_ratio": 1.1095,
+          "max_drawdown": -0.0379,
+          "total_return": 0.2054,
+          "growth_of_10000": [
+            {
+              "month": "2024-12",
+              "value": 9871.68
+            },
+            {
+              "month": "2025-01",
+              "value": 10141.69
+            },
+            {
+              "month": "2025-02",
+              "value": 10126.86
+            }
+          ]
+        },
+        "Equal weights": {
+          "annual_return": 0.0995,
+          "annual_volatility": 0.0602,
+          "sharpe_ratio": 1.2374,
+          "max_drawdown": -0.0323,
+          "total_return": 0.1995,
+          "growth_of_10000": [
+            {
+              "month": "2024-12",
+              "value": 9910.29
+            },
+            {
+              "month": "2025-01",
+              "value": 10148.89
+            },
+            {
+              "month": "2025-02",
+              "value": 10192.56
+            }
+          ]
+        }
+      },
+      "rebalances": [
+        {
+          "as_of": "2024-11",
+          "weights": {
+            "VCN.TO": 0.0833,
+            "QUU.TO": 0.2891,
+            "XEF.TO": 0.1044,
+            "VEE.TO": 0.0801,
+            "VAB.TO": 0.2044,
+            "VBU.NE": 0.1388,
+            "CASH.TO": 0.1
+          }
+        }
+      ],
+      "caveat": "Out-of-sample test on a short window (about two years). Treat it as a sense-check; past results do not predict future returns."
+    }
+  },
+  "frontier": {
+    "status": 200,
+    "request": {
+      "tickers": [
+        "XIC.TO",
+        "XAW.TO",
+        "ZAG.TO",
+        "CASH.TO"
+      ],
+      "risk_level": "balanced",
+      "points": 5
+    },
+    "response": {
+      "points": [
+        {
+          "risk_aversion": 100.0,
+          "expected_return": 0.0449,
+          "volatility": 0.0515
+        },
+        {
+          "risk_aversion": 26.591,
+          "expected_return": 0.0452,
+          "volatility": 0.0516
+        },
+        {
+          "risk_aversion": 7.071,
+          "expected_return": 0.0502,
+          "volatility": 0.0609
+        }
+      ],
+      "risk_levels": {
+        "Cautious": {
+          "expected_return": 0.0491,
+          "volatility": 0.06
+        },
+        "Balanced": {
+          "expected_return": 0.0567,
+          "volatility": 0.0779
+        },
+        "Adventurous": {
+          "expected_return": 0.0609,
+          "volatility": 0.089
+        }
+      },
+      "funds": [
+        {
+          "ticker": "XIC.TO",
+          "expected_return": 0.0658,
+          "volatility": 0.1215
+        },
+        {
+          "ticker": "XAW.TO",
+          "expected_return": 0.0753,
+          "volatility": 0.1178
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "status": 200,
+    "request": {
+      "risk_level": "balanced"
+    },
+    "response": {
+      "risk_level": "Balanced",
+      "scenarios": {
+        "long_run": {
+          "label": "Scenario (a): long-run market premium",
+          "market_premium": 0.05,
+          "weights": {
+            "QUU.TO": 0.35,
+            "VAB.TO": 0.193,
+            "XEF.TO": 0.1165,
+            "VEE.TO": 0.1056,
+            "CASH.TO": 0.1,
+            "VBU.NE": 0.0985,
+            "VCN.TO": 0.0365
+          },
+          "metrics": {
+            "expected_return": 0.0591,
+            "volatility": 0.0806,
+            "sharpe_ratio": 0.419,
+            "equity_share": 0.6021,
+            "bonds_and_cash_share": 0.3914,
+            "weighted_fee": 0.0013,
+            "bad_year_return": -0.0735
+          }
+        },
+        "historical": {
+          "label": "Scenario (b): market premium measured over the data window",
+          "market_premium": 0.0926,
+          "weights": {
+            "QUU.TO": 0.35,
+            "VAB.TO": 0.294,
+            "XEF.TO": 0.2296,
+            "VEE.TO": 0.0745,
+            "VCN.TO": 0.0519,
+            "VBU.NE": 0.0,
+            "CASH.TO": 0.0
+          },
+          "metrics": {
+            "expected_return": 0.0962,
+            "volatility": 0.0913,
+            "sharpe_ratio": 0.777,
+            "equity_share": 0.7,
+            "bonds_and_cash_share": 0.294,
+            "weighted_fee": 0.0012,
+            "bad_year_return": -0.054
+          }
+        }
+      },
+      "difference": {
+        "expected_return": 0.0371,
+        "equity_share": 0.0979
+      },
+      "note": "Scenario (b) uses the premium the market actually earned over T-bills in 2021 to 2026, an unusually strong period, so its expected returns are higher and stocks look more attractive."
+    }
+  },
+  "advise": {
+    "status": 200,
+    "request": {
+      "answers": {
+        "horizon": "7to15",
+        "withdrawals": "none",
+        "emergency_fund": "gte3m",
+        "income": "steady",
+        "drop_reaction": "hold",
+        "range_choice": "b",
+        "goal": "balanced",
+        "experience": "some"
+      },
+      "amount": 10000
+    },
+    "response": {
+      "status": "ok",
+      "risk_profile": {
+        "complete": true,
+        "answers": {
+          "horizon": "7to15",
+          "withdrawals": "none",
+          "emergency_fund": "gte3m",
+          "income": "steady",
+          "drop_reaction": "hold",
+          "range_choice": "b",
+          "goal": "balanced",
+          "experience": "some"
+        },
+        "missing_fields": [],
+        "next_question": null,
+        "level": "mid",
+        "label": "Balanced",
+        "capacity_score": 8,
+        "willingness_score": 6,
+        "capacity_level": "low",
+        "willingness_level": "mid",
+        "overrides": [],
+        "contradictions": [],
+        "confirmation_text": "Your answers suggest a balanced approach. For $10,000, a typical year might end between about $10,005 and $11,193. In a bad year (1 in 20) it could fall to around $9,200. Does that feel right? You can choose to be more cautious if you prefer.",
+        "errors": []
+      },
+      "selection": {
+        "source": "suggested",
+        "tickers": [
+          "VCN.TO",
+          "QUU.TO",
+          "XEF.TO",
+          "VEE.TO",
+          "VAB.TO",
+          "VBU.NE",
+          "CASH.TO"
+        ],
+        "picks": [
+          {
+            "slot": "ca_equity",
+            "slot_label": "Canadian equity",
+            "ticker": "VCN.TO",
+            "name": "Vanguard FTSE Canada All Cap Index ETF",
+            "expense_ratio": 0.0005,
+            "reason": "Best of 3 candidates: index fund, 60 months of history, fee 0.05%."
+          },
+          {
+            "slot": "us_equity",
+            "slot_label": "US equity",
+            "ticker": "QUU.TO",
+            "name": "Mackenzie US Large Cap Equity Index ETF",
+            "expense_ratio": 0.0007,
+            "reason": "Best of 14 candidates: index fund, 60 months of history, fee 0.07%."
+          }
+        ],
+        "skipped_slots": [],
+        "candidates_considered": 99
+      },
+      "portfolio": {
+        "risk_level": {
+          "key": "mid",
+          "label": "Balanced",
+          "risk_aversion": 6.1
+        },
+        "weights": {
+          "QUU.TO": 0.35,
+          "VAB.TO": 0.193,
+          "XEF.TO": 0.1165,
+          "VEE.TO": 0.1056,
+          "CASH.TO": 0.1,
+          "VBU.NE": 0.0985,
+          "VCN.TO": 0.0365
+        },
+        "holdings": [
+          {
+            "ticker": "QUU.TO",
+            "name": "Mackenzie US Large Cap Equity Index ETF",
+            "asset_class": "Equity",
+            "weight": 0.35,
+            "amount": 3500.0,
+            "expected_return": 0.0793,
+            "volatility": 0.1336,
+            "beta": 1.08,
+            "risk_contribution": 0.5321,
+            "expense_ratio": 0.0007
+          },
+          {
+            "ticker": "VAB.TO",
+            "name": "Vanguard Canadian Aggregate Bond Index ETF",
+            "asset_class": "Fixed Income",
+            "weight": 0.193,
+            "amount": 1929.87,
+            "expected_return": 0.0423,
+            "volatility": 0.066,
+            "beta": 0.341,
+            "risk_contribution": 0.1143,
+            "expense_ratio": 0.0008
+          }
+        ],
+        "asset_class_mix": {
+          "Equity": 0.6086,
+          "Fixed Income": 0.2915,
+          "Cash": 0.1
+        },
+        "metrics": {
+          "expected_return": 0.0591,
+          "volatility": 0.0806,
+          "sharpe_ratio": 0.419,
+          "equity_share": 0.6021,
+          "bonds_and_cash_share": 0.3914,
+          "weighted_fee": 0.0013,
+          "bad_year_return": -0.0735
+        },
+        "explanation": [
+          "For a balanced profile, the portfolio holds about 60% in stocks and 39% in bonds and cash.",
+          "Largest positions: Mackenzie US Large Cap Equity Index ETF (QUU.TO) 35%, Vanguard Canadian Aggregate Bond Index ETF (VAB.TO) 19%, iShares Core MSCI EAFE IMI Index ETF (XEF.TO) 12%.",
+          "Expected long-run return is about 5.9% a year, with typical yearly swings (volatility) of about 8.1%.",
+          "The average fee across the portfolio is 0.13% a year, already included in the returns."
+        ],
+        "warnings": [
+          "XEF.TO: 1 month(s) with exactly 0% return, which usually means a stale price in the source data. Treat its statistics with some care.",
+          "Limit reached: QUU.TO is at the 35% per-fund cap."
+        ],
+        "removed_duplicates": [],
+        "suggestions": [],
+        "data": {
+          "months_used": 59,
+          "window_start": "2021-12-31",
+          "window_end": "2026-10-31",
+          "risk_free_rate": 0.0253,
+          "risk_free_source": "3-month Government of Canada T-bill yield (Bank of Canada V122531)",
+          "scenario": "long_run",
+          "scenario_label": "Scenario (a): long-run market premium",
+          "market_premium": 0.05,
+          "data_as_of": "2026-10-31"
+        },
+        "outcomes": {
+          "amount": 10000.0,
+          "headline_model": "historical",
+          "headline": {
+            "typical_range_one_year": [
+              9227.76,
+              12069.83
+            ],
+            "bad_year_value": 9227.76,
+            "chance_of_loss_one_year": 0.2471,
+            "text": "For $10,000, a typical year might end between $9,228 and $12,070 (90% of simulated years). The chance of losing money over one year is about 25%."
+          },
+          "models": {
+            "normal": {
+              "one_year_return": {
+                "p5": -0.0719,
+                "p25": 0.0018,
+                "p50": 0.0579,
+                "p75": 0.1154,
+                "p95": 0.2042
+              },
+              "chance_of_loss_one_year": 0.2421,
+              "chance_below_start_at_horizon": 0.0117,
+              "fan_chart": [
+                {
+                  "year": 1,
+                  "p5": 9281.41,
+                  "p25": 10017.67,
+                  "p50": 10579.17,
+                  "p75": 11154.46,
+                  "p95": 12041.66
+                },
+                {
+                  "year": 2,
+                  "p5": 9314.0,
+                  "p25": 10351.91,
+                  "p50": 11190.09,
+                  "p75": 12043.55,
+                  "p95": 13376.84
+                }
+              ],
+              "horizon_years": 10
+            },
+            "historical": {
+              "one_year_return": {
+                "p5": -0.0772,
+                "p25": 0.001,
+                "p50": 0.0585,
+                "p75": 0.1177,
+                "p95": 0.207
+              },
+              "chance_of_loss_one_year": 0.2471,
+              "chance_below_start_at_horizon": 0.0187,
+              "fan_chart": [
+                {
+                  "year": 1,
+                  "p5": 9227.76,
+                  "p25": 10009.61,
+                  "p50": 10585.3,
+                  "p75": 11176.55,
+                  "p95": 12069.83
+                },
+                {
+                  "year": 2,
+                  "p5": 9236.05,
+                  "p25": 10364.48,
+                  "p50": 11170.06,
+                  "p75": 12071.77,
+                  "p95": 13504.49
+                }
+              ],
+              "horizon_years": 10
+            }
+          },
+          "paths": 10000
+        }
+      },
+      "disclaimer": "Educational prototype, not personal financial advice."
+    }
+  },
+  "advise_partial": {
+    "status": 200,
+    "request": {
+      "answers": {
+        "horizon": "7to15"
+      }
+    },
+    "response": {
+      "status": "needs_more_info",
+      "missing_fields": [
+        "withdrawals",
+        "emergency_fund",
+        "income",
+        "drop_reaction",
+        "range_choice",
+        "goal",
+        "experience"
+      ],
+      "next_question": {
+        "id": "withdrawals",
+        "group": "capacity",
+        "text": "Will you need to take money out regularly, for example to cover living costs?",
+        "why": "Regular withdrawals mean selling, sometimes at a bad moment.",
+        "options": [
+          {
+            "value": "most",
+            "label": "Yes, most of it"
+          },
+          {
+            "value": "some",
+            "label": "Yes, some of it"
+          },
+          {
+            "value": "none",
+            "label": "No"
+          }
+        ]
+      },
+      "answers_so_far": {
+        "horizon": "7to15"
+      },
+      "errors": []
+    }
+  },
+  "learn": {
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "what-is-an-etf",
+        "title": "What is an ETF?",
+        "summary": "An exchange-traded fund holds a basket of investments and trades on a stock exchange like a single share."
+      },
+      {
+        "id": "key-terms",
+        "title": "Key ETF terms",
+        "summary": "Passive vs active ETFs, market makers, authorized participants and issuers."
+      }
+    ]
+  },
+  "learn_topic": {
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "what-is-an-etf",
+      "title": "What is an ETF?",
+      "summary": "An exchange-traded fund holds a basket of investments and trades on a stock exchange like a single share.",
+      "order": 1,
+      "source": "Task 1 teaching note",
+      "body": "An **exchange-traded fund (ETF)** is an investment fund that holds a basket of securities, such as stocks, bonds, commodities, real estate securities, cryptocurrencies or alternative investments.\n\nETFs combine the **diversification of a mutual fund** with the **trading flexibility of a stock**: one purchase can give you exposure to hundreds of investments (Canadian ETF Association, ...",
+      "live_examples": [
+        "XIC.TO gives exposure to the whole Canadian stock market for 0.06% a year.",
+        "XIU.TO, the example above, costs 0.17% a year."
+      ]
+    }
+  },
+  "error_unknown_ticker": {
+    "status": 422,
+    "request": {
+      "tickers": [
+        "XIC",
+        "NOPE"
+      ],
+      "risk_level": "balanced"
+    },
+    "response": {
+      "detail": {
+        "error": "invalid_basket",
+        "message": "Unknown tickers: NOPE. GET /etfs lists the available funds."
+      }
+    }
+  },
+  "error_leveraged": {
+    "status": 422,
+    "request": {
+      "tickers": [
+        "XIC",
+        "AGQ"
+      ],
+      "risk_level": "balanced"
+    },
+    "response": {
+      "detail": {
+        "error": "invalid_basket",
+        "message": "AGQ cannot be used in a portfolio (leveraged or inverse funds are catalogue-only)."
+      }
+    }
+  },
+  "error_risk_level": {
+    "status": 422,
+    "request": {
+      "tickers": [
+        "XIC",
+        "XAW"
+      ],
+      "risk_level": "wild"
+    },
+    "response": {
+      "detail": {
+        "error": "invalid_risk_level",
+        "message": "Unknown risk level 'wild'. Use one of: cautious, balanced, adventurous (or high/mid/low)."
+      }
+    }
+  },
+  "error_weights": {
+    "status": 422,
+    "request": {
+      "weights": {
+        "XIC.TO": 0.5,
+        "XAW.TO": 0.2
+      }
+    },
+    "response": {
+      "detail": {
+        "error": "invalid_weights",
+        "message": "Weights add up to 0.700, not 1."
+      }
+    }
+  },
+  "error_etf": {
+    "status": 404,
+    "request": null,
+    "response": {
+      "detail": {
+        "error": "unknown_ticker",
+        "message": "No fund 'NOPE'."
+      }
+    }
+  },
+  "error_topic": {
+    "status": 404,
+    "request": null,
+    "response": {
+      "detail": {
+        "error": "unknown_topic",
+        "message": "No topic 'nope'.",
+        "topics": [
+          "what-is-an-etf",
+          "key-terms",
+          "how-etfs-work",
+          "types-of-etfs",
+          "canadian-market",
+          "robo-adviser",
+          "fees",
+          "risk-and-volatility",
+          "currency-hedging",
+          "leveraged-etfs"
+        ]
+      }
+    }
+  }
+}

@@ -54,7 +54,7 @@ a description, request example, real response examples and its error codes.
 
 Full contract with examples: [docs/api.md](docs/api.md).
 
-## How it works, in one paragraph
+## How it works
 
 The client's answers set a **risk level** (the more cautious of their capacity and willingness to take
 risk). Their preferences **filter** the 99 eligible ETFs, and one fund is chosen per **building block**
@@ -77,7 +77,7 @@ scripts/        Calibration and OpenAPI export
 tests/          Unit, API and performance tests
 ```
 
-## Model assumptions (confirmed with the professor)
+## Model assumptions 
 
 Set in [app/config.py](app/config.py) and [app/core/profiles.py](app/core/profiles.py); see
 [docs/decisions.md](docs/decisions.md).

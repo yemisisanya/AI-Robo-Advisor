@@ -11,14 +11,22 @@ explanation and a range of possible outcomes. It also serves the Task 1 ETF educ
 
 ## Quick start
 
-```bash
+| Where | Swagger UI (try every endpoint in the browser) |
+|---|---|
+| Production | <https://robo-kit-api.onrender.com/docs> |
+| Local | <http://localhost:8000/docs> (after the steps below) |
+
+The production server is on Render's free plan: the first call after 15 idle minutes takes up to a minute.
+
+## Run locally
+
+​```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload
-```
+​```
 
-Open **<http://localhost:8000/docs>** (Swagger UI) to try every endpoint in the browser.
-
+Then open <http://localhost:8000/docs>. To run the checks:
 ```bash
 pytest                      # 81 tests, about 5 seconds
 ruff check . && ruff format --check .

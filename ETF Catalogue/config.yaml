@@ -1,0 +1,166 @@
+# =============================================================================
+# Task 2 ETF Catalogue: shared configuration
+#
+# Every notebook reads this file. Change settings here, never inside a notebook.
+# =============================================================================
+
+project:
+  name: "MMA 823 AI Robo-Advisor Kit - Task 2 ETF dataset"
+  rule_version: "v3.2-2026-11-09"     # bump when classification rules change
+
+# -----------------------------------------------------------------------------
+# Paths (relative to the repo root)
+# -----------------------------------------------------------------------------
+paths:
+  raw_file: "data/raw/ETF_List_Data.xlsx"      # instructor master file, never edited
+  raw_dir: "data/raw"                          # saved downloads (Yahoo, FX)
+  manual_dir: "data/manual"                    # supplement.csv, corrections.csv
+  processed_dir: "data/processed"              # files produced by code
+  fund_id_map: "data/processed/fund_id_map.csv"  # persistent fund_id mapping
+  price_cache_dir: "data/raw/yahoo_prices"       # one saved CSV per Yahoo ticker
+  supplement: "data/manual/supplement.csv"       # 8 Canadian core funds from outside the file
+  corrections: "data/manual/corrections.csv"     # field-level fixes from spot checks
+  review_notes: "data/manual/review_notes.csv"   # explanations and confirmations that change no value
+  sector_manual: "data/manual/sector_weights_manual.csv"   # sector weights for funds Yahoo does not cover
+
+# -----------------------------------------------------------------------------
+# Source file facts used for reconciliation
+# -----------------------------------------------------------------------------
+source:
+  file_label: "Instructor global ETF master file (ETF_List_Data.xlsx)"
+  data_asof: null                  # unknown; ask the instructor
+  sheets: ["BOND ETFs", "Equity ETF", "Commodity ETF", "Real Estate ETF"]
+  expected_product_rows: 3110      # rows with a ticker after cleaning
+  summary_labels: ["Median", "Minimum", "Maximum", "Average", "Sum"]
+  missing_markers: ["--", ""]      # text that means "missing"
+
+# -----------------------------------------------------------------------------
+# Return window: 61 month-end prices -> 60 monthly returns
+# -----------------------------------------------------------------------------
+dates:
+  price_download_start: "2021-09-15"   # a little before the first month-end
+  price_download_end: "2026-11-01"     # yfinance end date is exclusive
+  first_month_end: "2021-10-31"
+  last_month_end: "2026-10-31"
+  n_month_ends: 61
+
+returns:
+  base_currency: "CAD"
+  auto_adjust: true                    # set explicitly; adjusted close approximates total return
+  min_returns_for_vol: 36              # fewer -> vol missing, short_history_flag
+  max_stale_days: 7                    # month-end price withheld if last trade is older than this (calendar days)
+  preferred_returns: 60
+  large_return_review: 0.30            # |monthly return| above this triggers review (non-leveraged)
+  annualization_factor: 12             # vol_ann = monthly std x sqrt(12)
+
+fx:
+  source: "Bank of Canada Valet API"
+  series: "FXUSDCAD"                   # CAD per 1 USD
+  url_template: "https://www.bankofcanada.ca/valet/observations/{series}/json?start_date={start}&end_date={end}"
+  rule: "Use the last FX observation on or before each fund's actual last trading date of the month"
+
+# -----------------------------------------------------------------------------
+# Yahoo Finance settings
+# -----------------------------------------------------------------------------
+yahoo:
+  ca_suffixes: [".TO", ".NE"]          # try TSX first, then Cboe Canada
+  batch_size: 50
+  pause_seconds: 2                     # pause between batches to avoid rate limits
+  pause_per_ticker: 0.3                # short pause after each download
+  refresh: false                       # false = reuse saved downloads, download only what's missing
+  test_tickers:                        # Day 1 access test
+    - {source_ticker: "VFV CN",    expected_ccy: "CAD", why: "TSX, CAD, unhedged S&P 500"}
+    - {source_ticker: "VSP CN",    expected_ccy: "CAD", why: "TSX, CAD, hedged pair of VFV"}
+    - {source_ticker: "HSUV/U CN", expected_ccy: "USD", why: "TSX USD unit (/U)"}
+    - {source_ticker: "CAPG CN",   expected_ccy: "CAD", why: "possible Cboe Canada listing (.NE); listing venue unconfirmed"}
+    - {source_ticker: "VEA US",    expected_ccy: "USD", why: "US listing, passive without 'Index' in name"}
+    - {source_ticker: "UGLD US",   expected_ccy: "USD", why: "US leveraged 2x; may have short history"}
+    - {source_ticker: "QQC/F CN",  expected_ccy: "CAD", why: "other unit class (/F, /B: 18 in file); Yahoo format unconfirmed"}
+
+# -----------------------------------------------------------------------------
+# Selection rules (used from notebook 02 onward)
+# -----------------------------------------------------------------------------
+selection:
+  listings: ["CN", "US"]
+  min_aum_usd_m: 50
+  require_expense_ratio: true
+  drop_fund_types: ["ETN", "ETC"]      # missing type (bond sheet) is kept as "ETF (assumed)"
+  candidate_pool_min: 120
+  candidate_pool_max: 160
+  final_n: 100                         # includes the 8 supplements
+  fallback_n: 60
+  max_same_exposure: 2                 # hedged/unhedged pairs excepted
+  us_slots_per_bucket: 1               # largest US-listed fund gets one slot per bucket (currency demo)
+  candidate_multiplier: 1.6            # primary candidates per bucket = quota x 1.6 (rest are backups)
+  spot_check_n: 20
+  random_seed: 823
+  overflow:                            # where unfilled slots go
+    equity_us: equity_global
+    equity_intl_developed: equity_global
+    equity_emerging: equity_global
+    equity_global: equity_intl_developed
+    equity_sector_theme: equity_global
+    equity_factor_dividend: equity_global
+    equity_covered_call: equity_global
+    fi_cash_ultrashort: fi_short
+    fi_short: fi_core_aggregate
+    fi_core_aggregate: fi_corporate
+    fi_corporate: fi_core_aggregate
+    fi_high_yield: fi_corporate
+    fi_government_inflation: fi_core_aggregate
+    fi_global_em: fi_core_aggregate
+    asset_allocation: equity_global
+    real_estate_canada: real_estate_global_us
+    real_estate_global_us: equity_global
+    commodity_precious_physical: commodity_broad_futures
+    commodity_broad_futures: commodity_precious_physical
+    commodity_leveraged: commodity_precious_physical
+    supplement_canada_equity: equity_global
+    supplement_canada_bond: fi_core_aggregate
+    supplement_balanced: asset_allocation
+  quotas:                              # one selection_bucket per fund; total = 100
+    equity_us: 12
+    equity_intl_developed: 9
+    equity_emerging: 6
+    equity_global: 5
+    equity_sector_theme: 8
+    equity_factor_dividend: 6
+    equity_covered_call: 6
+    fi_cash_ultrashort: 4
+    fi_short: 4
+    fi_core_aggregate: 4
+    fi_corporate: 4
+    fi_high_yield: 3
+    fi_government_inflation: 3
+    fi_global_em: 2
+    asset_allocation: 4
+    real_estate_canada: 3
+    real_estate_global_us: 3
+    commodity_precious_physical: 3
+    commodity_broad_futures: 2
+    commodity_leveraged: 1
+    supplement_canada_equity: 3
+    supplement_canada_bond: 3
+    supplement_balanced: 2
+
+# -----------------------------------------------------------------------------
+# Review thresholds (checks, not selection rules)
+# -----------------------------------------------------------------------------
+review:
+  expense_ratio_max: 0.03
+  vol_ann_max: 1.00
+
+# Volatility bands (agreed defaults): Low < 8%, Medium 8% to 15% inclusive, High > 15%
+vol_buckets:
+  low_max: 0.08
+  medium_max: 0.15
+
+# -----------------------------------------------------------------------------
+# Look-through sector weights (notebook 03b, v3.3)
+# -----------------------------------------------------------------------------
+sectors:
+  scope_asset_classes: ["Equity", "Multi-Asset", "Real Estate"]   # sector weights are meaningful only here
+  refresh: false            # true = download new snapshots (needs internet)
+  pause_per_ticker: 0.5     # seconds between Yahoo calls
+  weight_sum_tolerance: 0.05  # sector weights of stocks must add to 1 +/- this
+  twin_gap_max: 0.03        # same-index funds may differ by at most 3 points in any sector

@@ -1,0 +1,11 @@
+field,distinct_values,unknown_or_not_stated_pct,top_values
+asset_class,6,0.0,Equity (1225); Fixed Income (318); Commodity (60); Real Estate (57); Multi-Asset (6)
+asset_subclass,20,0.03,Equity (1211); Multi-sector (72); Corporate (62); Listed real estate / REITs (57); Unknown (50)
+region,14,0.253,Unknown (423); US (291); Emerging (266); Global (216); Intl Developed (211)
+management_style,6,0.643,Unknown (1074); Passive (283); Passive (likely) (211); Active (85); Passive (physical metal) (13)
+hedge_policy,3,0.676,Not stated (1130); Unhedged (likely) (428); Hedged (113)
+derivatives_indicated,4,0.852,Not indicated (1415); Yes (name) (243); Needs verification (8); Yes (checked) (5)
+leverage_direction,2,0.0,None indicated (1666); Long (5)
+rebalancing,8,0.63,Unknown (1052); Tracks index rules (frequency unknown) (493); Manager discretion (85); Target weights (20); N.A. (holds metal) (13)
+sector_focus,7,0.0,Diversified (1216); N.A. (440); Technology (5); Energy (3); Financials (3)
+issuer,86,0.132,iShares (BlackRock) (233); Unknown (221); BMO (89); Global X (64); First Trust (60)

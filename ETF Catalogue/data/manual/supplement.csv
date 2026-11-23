@@ -1,0 +1,9 @@
+source_ticker,name,sheet_equivalent,selection_bucket,expense_ratio,aum_usd_m,source_url,checked_date,notes
+XIC CN,iShares Core S&P/TSX Capped Composite Index ETF,Equity ETF,supplement_canada_equity,0.0006,26282.59,https://www.blackrock.com/ca/investors/en/products/239837/ishares-sptsx-capped-composite-index-etf,2026-11-09,
+VCN CN,Vanguard FTSE Canada All Cap Index ETF,Equity ETF,supplement_canada_equity,0.0005,12915.47,https://www.vanguard.ca/en/product/etf/equity/9561/vanguard-ftse-canada-all-cap-index-etf,2026-11-09,
+XIU CN,iShares S&P/TSX 60 Index ETF,Equity ETF,supplement_canada_equity,0.0017,16573.83,https://www.blackrock.com/ca/investors/en/products/239832/ishares-sptsx-60-index-etf,2026-11-09,
+ZAG CN,BMO Aggregate Bond Index ETF,BOND ETFs,supplement_canada_bond,0.0009,13650.49,https://bmogam.com/ca-en/products/exchange-traded-fund/bmo-aggregate-bond-index-etf-zag/,2026-11-09,
+XBB CN,iShares Core Canadian Universe Bond Index ETF,BOND ETFs,supplement_canada_bond,0.001,7936.59,https://www.blackrock.com/ca/investors/en/products/239493/ishares-canadian-universe-bond-index-etf,2026-11-09,
+VAB CN,Vanguard Canadian Aggregate Bond Index ETF,BOND ETFs,supplement_canada_bond,0.0008,5565.9,https://www.vanguard.ca/en/product/etf/fixed-income/9552/vanguard-canadian-aggregate-bond-index-etf,2026-11-09,
+VBAL CN,Vanguard Balanced ETF Portfolio,Equity ETF,supplement_balanced,0.0022,4283.67,https://www.vanguard.ca/en/product/etf/asset-allocation/9578/vanguard-balanced-etf-portfolio,2026-11-09,
+XBAL CN,iShares Core Balanced ETF Portfolio,Equity ETF,supplement_balanced,0.0018,2531.21,https://www.blackrock.com/ca/investors/en/products/239449/ishares-balanced-income-coreportfoliotm-fund,2026-11-09,

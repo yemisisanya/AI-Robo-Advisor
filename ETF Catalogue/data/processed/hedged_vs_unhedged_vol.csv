@@ -1,0 +1,9 @@
+unhedged,hedged,vol_unhedged,vol_hedged,difference (unhedged - hedged),same window
+VFV CN,VSP CN,0.1304,0.155,-0.0246,True
+XEF CN,XFH CN,0.118,0.1096,0.0084,True
+ZEA CN,ZDM CN,0.1185,0.1071,0.0114,True
+ZJK CN,ZHY CN,0.0692,0.0785,-0.0093,True
+ZIC CN,ZMU CN,0.0669,0.0787,-0.0117,True
+ZBK CN,ZUB CN,0.2522,0.2679,-0.0157,True
+ZWP CN,ZWE CN,0.1113,0.0989,0.0124,True
+ZSP CN,XSP CN,0.131,0.1538,-0.0228,True

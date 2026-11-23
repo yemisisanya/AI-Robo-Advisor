@@ -1,0 +1,9 @@
+field,Y,N,?,checked,correct_pct,changed_after_check
+trading_ccy,20,0,0,20,100.0,0
+hedge_policy,20,0,0,20,100.0,5
+management_style,17,3,0,20,85.0,0
+leverage_direction,20,0,0,20,100.0,0
+derivatives_indicated,20,0,0,20,100.0,2
+asset_subclass,20,0,0,20,100.0,0
+region,20,0,0,20,100.0,0
+expense_ratio,16,4,0,20,80.0,0

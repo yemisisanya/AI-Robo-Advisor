@@ -1,0 +1,13 @@
+test,detail,result
+Risk ladder,Cash 3.2% (n=2) < Fixed Income 6.1% (n=25) < Multi-Asset 8.7% (n=2) < Equity 13.2% (n=59),PASS
+Twins: XIC CN / VCN CN / XIU CN,12.3% / 12.3% / 12.2% (spread 0.1 pp),PASS
+Twins: ZAG CN / XBB CN / VAB CN,6.2% / 6.2% / 6.3% (spread 0.1 pp),PASS
+Twins: XEQT CN / VEQT CN,11.5% / 11.5% (spread 0.0 pp),PASS
+Twins: VBAL CN / XBAL CN,8.7% / 8.8% (spread 0.1 pp),PASS
+Twins: CGL CN / KILO CN,17.7% / 17.7% (spread 0.1 pp),PASS
+Twins: XEF CN / ZEA CN,11.8% / 11.8% (spread 0.0 pp),PASS
+Twins: VFV CN / ZSP CN,13.0% / 13.1% (spread 0.1 pp),PASS
+Cash below 2% in its own currency,"CASH CN 0.4% (CAD); GUTB/U CN 0.2% in USD, 6.0% in CAD (gap = USD/CAD)",PASS
+Leveraged above all others,min leveraged 63.3% vs max other 27.9%,PASS
+Outliers to explain,BUYW US 5.8% (explained in review_notes.csv),EXPLAINED
+Sector twins,"VFV/ZSP 1.6 pp, VFV/VSP 0.0 pp, XQQ/ZNQ 1.8 pp, ZEA/ZDM 0.1 pp, XEF/XFH 0.4 pp, ZBK/ZUB 0.0 pp",PASS

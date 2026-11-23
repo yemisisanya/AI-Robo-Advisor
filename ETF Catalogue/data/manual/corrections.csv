@@ -1,0 +1,26 @@
+﻿fund_id,source_ticker,field,old_value,new_value,source_url,checked_date,note
+F00041,CASH CN,expense_ratio,0,0.0011,https://www.globalx.ca/product/cash,2026-11-09,Wrong MER
+F01081,FCUQ CN,expense_ratio,0.0035,0.0038,https://www.fidelity.ca/content/dam/fidelity/en/documents/etf/fact-sheet-fcuq-en.pdf,2026-11-09,Issuer MER 0.38% (factsheet; management fee is lower). Re-checked 2026-11-09
+F02710,FCIV CN,expense_ratio,0.0045,0.005,https://www.fidelity.ca/en/products/etfs/fciv/,2026-11-09,Wrong MER
+F02849,AIVI US,theme_tags,AI & robotics,No specific theme,https://www.wisdomtree.com/us/products/equity/aivi,2026-11-09,"It’s a value fund that uses AI to pick stocks, not an AI-theme fund"
+F01744,ERTH US,theme_tags,Innovation,Clean energy / transition,https://www.invesco.com/us/en/financial-products/etfs/invesco-msci-sustainable-future-etf.html,2026-11-09,It’s a sustainability fund
+F00361,MFT CN,management_style,Unknown,Active,https://www.mackenzieinvestments.com/en/products/etfs/mackenzie-floating-rate-income-etf-mft,2026-11-09,Active Management Style
+F00001,BNDX US,management_style,Unknown,Passive,https://investor.vanguard.com/investment-products/etfs/profile/bndx#overview,2026-11-09,Passive Management Style
+F02710,FCIV CN,management_style,Unknown,Passive,https://www.fidelity.ca/en/products/etfs/fciv/,2026-11-09,Passive Management Style
+F02699,FCUV CN,expense_ratio,0.0035,0.0038,https://www.fidelity.ca/content/dam/fidelity/en/documents/etf/fact-sheet-fcuv-en.pdf,2026-11-09,Source file shows the 0.35% management fee; issuer MER is 0.38% (factsheet 2026-03-31)
+F02442,FCMO CN,expense_ratio,0.0035,0.0038,https://www.fidelity.ca/content/dam/fidelity/en/documents/etf/fact-sheet-fcmo-en.pdf,2026-11-09,Source file shows the 0.35% management fee; issuer MER is 0.38% (factsheet 2026-03-31)
+F00993,FEQT CN,expense_ratio,0.0039,0.0043,https://www.fidelity.ca/content/dam/fidelity/en/documents/etf/fact-sheet-feqt-en.pdf,2026-11-09,Issuer MER 0.43% (factsheet 2026-03-31)
+F00993,FEQT CN,other_exposure,None indicated,Crypto ~3% (bitcoin ETF),https://www.fidelity.ca/en/products/etfs/feqt/,2026-11-09,Neutral mix about 97% equity and 3% crypto per issuer allocation (2026-10-31)
+F02433,QQC/F CN,hedge_policy,Unhedged (likely),Hedged,https://funds.cifinancial.com/en/documents/static/Fund_ETF_Facts_%28POS%29/Exchange_Traded_Funds/377316/CIInvescoNASDAQ100IndexETF_ETF_fact_document.pdf,2026-11-09,QQC.F units are CAD-hedged per ETF Facts (2026-06-09)
+F02433,QQC/F CN,hedge_target_ccy,N.A.,CAD,https://funds.cifinancial.com/en/documents/static/Fund_ETF_Facts_%28POS%29/Exchange_Traded_Funds/377316/CIInvescoNASDAQ100IndexETF_ETF_fact_document.pdf,2026-11-09,QQC.F units are CAD-hedged per ETF Facts (2026-06-09)
+F02955,CGL CN,hedge_policy,Not stated,Hedged,https://www.blackrock.com/ca/investors/en/literature/etf-summary/cgl-summ-doc-en-ca.pdf,2026-11-09,CGL units are hedged to CAD with currency forwards (ETF Facts 2026-10-22); CGL.C is the unhedged class
+F02955,CGL CN,hedge_target_ccy,N.A.,CAD,https://www.blackrock.com/ca/investors/en/literature/etf-summary/cgl-summ-doc-en-ca.pdf,2026-11-09,CGL units are hedged to CAD (ETF Facts 2026-10-22)
+F02997,KILO CN,hedge_policy,Not stated,Hedged,https://documents.purposeinvest.com/Docs/KILO/brochure/en/Purpose%20Gold%20Bullion%20Fund%20Brochure%202026-10-30.pdf,2026-11-09,"KILO is the FX-hedged class; KILO.B unhedged, KILO.U USD (brochure 2026-10-30)"
+F02997,KILO CN,hedge_target_ccy,N.A.,CAD,https://documents.purposeinvest.com/Docs/KILO/brochure/en/Purpose%20Gold%20Bullion%20Fund%20Brochure%202026-10-30.pdf,2026-11-09,KILO is the FX-hedged class (brochure 2026-10-30)
+F02970,AGQ US,reset_period,Unknown,Daily (issuer),https://www.proshares.com/our-etfs/leveraged-and-inverse/agq,2026-11-09,Issuer states a daily 2x target using futures and swaps
+F00361,MFT CN,bond_sector,Multi-sector,Bank loans,https://www.mackenzieinvestments.com/content/dam/mackenzie/en/mackenzie-fundprofiles/fundprofile-mft-en.pdf,2026-11-09,Mostly below-investment-grade floating-rate loans (fund profile 2026-08-31)
+F00361,MFT CN,asset_subclass,Multi-sector,Bank loans,https://www.mackenzieinvestments.com/content/dam/mackenzie/en/mackenzie-fundprofiles/fundprofile-mft-en.pdf,2026-11-09,Mostly below-investment-grade floating-rate loans (fund profile 2026-08-31)
+F00565,GUTB/U CN,expense_ratio,0.0014,0.0016,https://www.guardiancapital.com/investmentsolutions/funds/gutb-u/,2026-11-09,Issuer MER 0.16%
+F01146,HXQ CN,derivatives_indicated,Needs verification,Yes (checked),https://www.globalx.ca/product/hxq,2026-11-09,Holds the stocks directly; fund facts say derivatives are used
+F01146,HXQ CN,derivatives_purpose,None indicated,Used per fund facts (holds stocks directly; not swap-based),https://www.globalx.ca/product/hxq,2026-11-09,Purpose not stated in our check
+F01756,PBD US,sector_focus,Energy,Diversified,https://www.invesco.com/us/en/financial-products/etfs/invesco-global-clean-energy-etf.html,2026-11-11,"Clean-energy theme fund; holds no oil and gas (0% Energy sector). Name rule matched the word ""Energy"""

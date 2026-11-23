@@ -1,0 +1,121 @@
+fund_id,source_ticker,name,selection_bucket,filled_slot_of,bucket_rank,candidate_type,listing_exchange,aum_usd_m,yahoo_ticker,n_valid_returns,first_month_end,price_source,decision,reason
+F00837,VFV CN,Vanguard S&P 500 Index ETF,equity_us,equity_us,1,primary,CN,25692.86,VFV.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00848,ZSP CN,BMO S&P 500 Index ETF,equity_us,equity_us,2,primary,CN,21325.87,ZSP.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00866,VUN CN,Vanguard Morningstar US Total Market Index ETF,equity_us,equity_us,3,primary,CN,14395.67,VUN.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00879,XSP CN,iShares Core S&P 500 Index ETF CAD- Hedged,equity_us,equity_us,4,primary,CN,11538.56,XSP.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00894,XUS CN,iShares Core S&P 500 Index ETF,equity_us,equity_us,5,primary,CN,10045.33,,,,,skipped,exposure cap reached (equity_us|S&P 500|Unhedged (likely))
+F00970,QUU CN,Mackenzie US Large Cap Equity Index ETF,equity_us,equity_us,6,primary,CN,5053.74,QUU.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00971,HXS CN,Global X S&P 500 Index Corporate Class ETF,equity_us,equity_us,7,primary,CN,5038.75,,,,,skipped,exposure cap reached (equity_us|S&P 500|Unhedged (likely))
+F00979,TPU CN,TD US Equity Index ETF,equity_us,equity_us,8,primary,CN,4678.69,TPU.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00984,VSP CN,Vanguard S&P 500 Index ETF CAD-hedged,equity_us,equity_us,9,primary,CN,4478.32,VSP.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02431,XQQ CN,iShares NASDAQ 100 Index ETF CAD-Hedged,equity_us,equity_us,10,primary,CN,3995.62,XQQ.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01010,ZUE CN,BMO S&P 500 Hedged to CAD Index ETF,equity_us,equity_us,11,primary,CN,3481.88,,,,,skipped,exposure cap reached (equity_us|S&P 500|Hedged)
+F01135,RSSL US,Global X Russell 2000 ETF,equity_us,equity_us,12,primary,US,1446.16,RSSL,28.0,2024-06-30,cache,skipped,short history: 28 valid returns < 36
+F01011,XUU CN,iShares Core S&P US Total Market Index ETF,equity_us,equity_us,13,primary,CN,3437.87,XUU.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02433,QQC/F CN,CI Invesco NASDAQ 100 Index ETF,equity_us,equity_us,14,primary,CN,2868.0,QQC-F.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01082,ZNQ CN,BMO NASDAQ 100 Equity Index ETF,equity_us,equity_us,15,primary,CN,1941.76,ZNQ.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01131,NBUX CN,NBI US Equity Index Fund/ ETF,equity_us,equity_us,16,primary,CN,1464.74,NBUX.TO,4.0,2026-06-30,cache,skipped,short history: 4 valid returns < 36
+F01146,HXQ CN,Global X Nasdaq-100 Index Corporate Class ETF,equity_us,equity_us,17,primary,CN,1367.01,HXQ.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00858,XEF CN,iShares Core MSCI EAFE IMI Index ETF,equity_intl_developed,equity_intl_developed,1,primary,CN,17078.48,XEF.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00896,ZEA CN,BMO MSCI EAFE Index ETF,equity_intl_developed,equity_intl_developed,2,primary,CN,9594.28,ZEA.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00918,VIU CN,Vanguard FTSE Developed All Cap ex-North America Index ETF,equity_intl_developed,equity_intl_developed,3,primary,CN,8228.23,VIU.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01060,XFH CN,iShares Core MSCI EAFE IMI Index ETF CAD-Hedged,equity_intl_developed,equity_intl_developed,4,primary,CN,2290.31,XFH.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01144,ZDM CN,BMO MSCI EAFE Hedged to CAD Index ETF,equity_intl_developed,equity_intl_developed,5,primary,CN,1391.64,ZDM.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01151,XIN CN,iShares MSCI EAFE Index ETF CAD-Hedged,equity_intl_developed,equity_intl_developed,6,primary,CN,1344.35,,,,,skipped,exposure cap reached (equity_intl_developed|EAFE|Hedged)
+F01222,HXDM CN,Global X Intl Developed Markets Equity Index Corporate Class ETF,equity_intl_developed,equity_intl_developed,7,primary,CN,940.46,HXDM.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02447,VEF CN,Vanguard  FTSE Developed All Cap Ex US Index ETF CAD Hedged,equity_intl_developed,equity_intl_developed,8,primary,CN,928.48,VEF.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00810,VEA US,Vanguard FTSE Developed Markets ETF,equity_intl_developed,equity_intl_developed,9,primary,US,232961.16,VEA,60.0,2021-10-31,cache,selected,passed all checks
+F01294,XDSR CN,iShares ESG Advanced MSCI EAFE Index ETF,equity_intl_developed,equity_intl_developed,10,primary,CN,707.24,,,,,skipped,exposure cap reached (equity_intl_developed|EAFE|Unhedged (likely))
+F01309,WSRD CN,Wealthsimple Developed Markets EX North America Socially Responsible Index ETF,equity_intl_developed,equity_intl_developed,11,primary,CN,680.78,WSRD.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00982,XSEM CN,iShares ESG Aware MSCI Emerging Markets Index ETF,equity_emerging,equity_emerging,1,primary,CN,4557.2,XSEM.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01008,XEC CN,iShares Core MSCI Emerging Markets IMI Index ETF,equity_emerging,equity_emerging,2,primary,CN,3502.83,XEC.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02432,VEE CN,Vanguard FTSE Emerging Markets All Cap Index ETF,equity_emerging,equity_emerging,3,primary,CN,3324.12,VEE.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01039,NBEM CN,NBI Diversified Emerging Markets Equity Fund /ETF,equity_emerging,equity_emerging,4,primary,CN,2737.89,NBEM.TO,4.0,2026-06-30,cache,skipped,short history: 4 valid returns < 36
+F01041,ZEM CN,BMO MSCI Emerging Markets Index ETF,equity_emerging,equity_emerging,5,primary,CN,2669.62,ZEM.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00813,IEMG US,iShares Core MSCI Emerging Markets ETF,equity_emerging,equity_emerging,6,primary,US,160537.38,IEMG,60.0,2021-10-31,cache,selected,passed all checks
+F01291,DMEE CN,Desjardins Emerging Markets Equity Index ETF,equity_emerging,equity_emerging,7,primary,CN,712.23,DMEE.TO,20.0,2025-02-28,cache,skipped,short history: 20 valid returns < 36
+F01448,XEM CN,iShares MSCI Emerging Markets Index ETF,equity_emerging,equity_emerging,8,primary,CN,370.12,XEM.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01014,XAW CN,iShares Core MSCI All Country World ex Canada Index ETF,equity_global,equity_global,1,primary,CN,3338.42,XAW.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01046,VXC CN,Vanguard FTSE Global All Cap ex Canada Index ETF,equity_global,equity_global,2,primary,CN,2572.55,VXC.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02440,ZGEQ CN,BMO Global Equity Fund ETF,equity_global,equity_global,3,primary,CN,2078.29,ZGEQ.NE,40.0,2023-06-30,cache,selected,passed all checks
+F01159,XWD CN,iShares MSCI World Index ETF,equity_global,equity_global,4,primary,CN,1277.46,XWD.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00812,VXUS US,Vanguard Total International Stock ETF,equity_global,equity_global,5,primary,US,164117.65,VXUS,60.0,2021-10-31,cache,selected,passed all checks
+F02466,ZBK CN,BMO Equal Weight US Banks Index ETF,equity_sector_theme,equity_sector_theme,1,primary,CN,456.22,ZBK.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02476,QMVP CN,HAMILTON CHAMPIONS US Technology Index ETF,equity_sector_theme,equity_sector_theme,2,primary,CN,308.29,QMVP.TO,9.0,2026-01-31,cache,skipped,short history: 9 valid returns < 36
+F01547,ZUB CN,BMO Equal Weight US Banks Hedged to CAD Index ETF,equity_sector_theme,equity_sector_theme,3,primary,CN,241.11,ZUB.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02837,BFIN CN,Brompton North American Financials Dividend ETF,equity_sector_theme,equity_sector_theme,4,primary,CN,76.41,BFIN.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02481,TMAT US,Main Thematic Innovation ETF,equity_sector_theme,equity_sector_theme,5,primary,US,267.01,TMAT,60.0,2021-10-31,cache,selected,passed all checks
+F01599,INCO US,Columbia India Consumer ETF,equity_sector_theme,equity_sector_theme,6,primary,US,202.99,INCO,60.0,2021-10-31,cache,selected,passed all checks
+F01744,ERTH US,Invesco MSCI Sustainable Future ETF,equity_sector_theme,equity_sector_theme,7,primary,US,122.95,ERTH,60.0,2021-10-31,cache,selected,passed all checks
+F01756,PBD US,Invesco Global Clean Energy ETF,equity_sector_theme,equity_sector_theme,8,primary,US,117.25,PBD,60.0,2021-10-31,cache,selected,passed all checks
+F01862,WDEF US,WisdomTree Europe Defense Fund,equity_sector_theme,equity_sector_theme,9,primary,US,80.37,WDEF,15.0,2025-07-31,cache,skipped,short history: 15 valid returns < 36
+F02515,EMC US,Global X Emerging Markets Consumer ETF,equity_sector_theme,equity_sector_theme,10,primary,US,57.76,EMC,41.0,2023-05-31,cache,selected,passed all checks
+F00928,TDNA CN,TD North American Dividend Fund - ETF Series,equity_factor_dividend,equity_factor_dividend,1,primary,CN,7380.28,TDNA.TO,13.0,2025-09-30,cache,skipped,short history: 13 valid returns < 36
+F02699,FCUV CN,Fidelity US Value ETF,equity_factor_dividend,equity_factor_dividend,2,primary,CN,3088.22,FCUV.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01062,EQL CN,CI Invesco S&P 500 Equal Weight Index ETF,equity_factor_dividend,equity_factor_dividend,3,primary,CN,2255.67,EQL.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01081,FCUQ CN,Fidelity US High Quality ETF,equity_factor_dividend,equity_factor_dividend,4,primary,CN,1963.17,FCUQ.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02442,FCMO CN,Fidelity US Momentum ETF,equity_factor_dividend,equity_factor_dividend,5,primary,CN,1857.69,FCMO.NE,60.0,2021-10-31,cache,selected,passed all checks
+F02682,EFV US,iShares MSCI EAFE Value ETF,equity_factor_dividend,equity_factor_dividend,6,primary,US,30146.71,EFV,60.0,2021-10-31,cache,selected,passed all checks
+F02710,FCIV CN,Fidelity International Value ETF,equity_factor_dividend,equity_factor_dividend,7,primary,CN,1808.01,FCIV.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01232,ZWH CN,BMO US High Dividend Covered Call ETF,equity_covered_call,equity_covered_call,1,primary,CN,901.22,ZWH.TO,60.0,2021-10-31,cache,selected,passed all checks
+F01251,SMAX CN,Hamilton US Equity YIELD MAXIMIZER ETF,equity_covered_call,equity_covered_call,2,primary,CN,831.84,SMAX.TO,36.0,2023-10-31,cache,selected,passed all checks
+F02728,ZWP CN,BMO Europe High Dividend Covered Call ETF,equity_covered_call,equity_covered_call,3,primary,CN,766.64,ZWP.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02460,QQCC CN,Global X Nasdaq 100 Covered Call ETF/Canada,equity_covered_call,equity_covered_call,4,primary,CN,533.89,QQCC.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02746,ZWE CN,BMO Europe High Dividend Covered Call Hedged to CAD ETF,equity_covered_call,equity_covered_call,5,primary,CN,529.8,ZWE.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02630,BUYW US,Main BuyWrite ETF,equity_covered_call,equity_covered_call,6,primary,US,1431.63,BUYW,49.0,2022-09-30,cache,selected,passed all checks
+F00041,CASH CN,Global X High Interest Savings ETF,fi_cash_ultrashort,fi_cash_ultrashort,1,primary,CN,4666.74,CASH.TO,59.0,2021-11-30,cache,selected,passed all checks
+F00188,HSUV/U CN,Global X USD Cash Maximizer Corporate Class ETF,fi_cash_ultrashort,fi_cash_ultrashort,2,primary,CN,775.98,HSUV-U.TO,34.0,2023-12-31,cache,skipped,short history: 34 valid returns < 36
+F00410,NUST CN,NBI Ultra Short-Term Fixed Income Fund ETF,fi_cash_ultrashort,fi_cash_ultrashort,3,primary,CN,176.43,NUST.TO,1.0,2026-09-30,cache,skipped,short history: 1 valid returns < 36
+F00002,JPST US,JPMorgan Ultra-Short Income ETF,fi_cash_ultrashort,fi_cash_ultrashort,4,primary,US,42325.58,JPST,60.0,2021-10-31,cache,selected,passed all checks
+F00414,ZUS/U CN,BMO Ultra Short-Term US Bond ETF,fi_cash_ultrashort,fi_cash_ultrashort,5,primary,CN,168.7,ZUS-U.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00565,GUTB/U CN,Guardian Ultra-Short US T-Bill Fund/ETF,fi_cash_ultrashort,fi_cash_ultrashort,6,primary,CN,50.38,GUTB-U.TO,39.0,2023-07-31,cache,selected,passed all checks
+F00247,FSB CN,CI Enhanced Short Duration Bon,fi_short,fi_short,1,primary,CN,519.02,FSB.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00280,CGSB CN,CI Global Short-Term Bond Fund,fi_short,fi_short,2,primary,CN,423.42,CGSB.NE,26.0,2024-08-31,cache,skipped,short history: 26 valid returns < 36
+F00005,MINT US,PIMCO Enhanced Short Maturity Active Exchange-Traded Fund,fi_short,fi_short,3,primary,US,18530.49,MINT,60.0,2021-10-31,cache,selected,passed all checks
+F00019,DFSD US,Dimensional Short-Duration Fixed Income ETF,fi_short,fi_short,4,primary,US,7264.7,DFSD,59.0,2021-11-30,cache,selected,passed all checks
+F00130,LDUR US,PIMCO Enhanced Low Duration Active Exchange-Traded Fund,fi_short,fi_short,5,primary,US,1317.69,LDUR,60.0,2021-10-31,cache,selected,passed all checks
+F00131,VBU CN,Vanguard US Aggregate Bond Index ETF Cad Hedged,fi_core_aggregate,fi_core_aggregate,1,primary,CN,1308.99,VBU.NE,60.0,2021-10-31,cache,selected,passed all checks
+F00163,ZUAG CN,BMO US Aggregate Bond Index ETF,fi_core_aggregate,fi_core_aggregate,2,primary,CN,997.49,ZUAG.TO,44.0,2023-02-28,cache,selected,passed all checks
+F00242,ICPB CN,IA Clarington Agile Core Plus,fi_core_aggregate,fi_core_aggregate,3,primary,CN,527.17,ICPB.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00010,IAGG US,iShares Core International Aggregate Bond ETF,fi_core_aggregate,fi_core_aggregate,4,primary,US,12452.05,IAGG,60.0,2021-10-31,cache,selected,passed all checks
+F00075,ZIC CN,BMO Mid-Term US IG Corporate Bond Index ETF,fi_corporate,fi_corporate,1,primary,CN,2506.28,ZIC.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00076,ZMU CN,BMO Mid-Term US IG Corporate Bond Hedged to CAD Index ETF,fi_corporate,fi_corporate,2,primary,CN,2398.88,ZMU.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00132,DXCP CN,Dynamic Short Term Credit Plus Fund/ETF,fi_corporate,fi_corporate,3,primary,CN,1308.42,DXCP.TO,9.0,2026-01-31,cache,skipped,short history: 9 valid returns < 36
+F00147,IBDY US,iShares iBonds Dec 2033 Term Corporate ETF,fi_corporate,fi_corporate,4,primary,US,1153.02,IBDY,40.0,2023-06-30,cache,selected,passed all checks
+F00271,QUIG CN,Mackenzie US Investment Grade Corporate Bond Index ETF CAD-Hedged,fi_corporate,fi_corporate,5,primary,CN,449.57,QUIG.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00143,ZJK CN,BMO High Yield US Corporate Bond Index ETF,fi_high_yield,fi_high_yield,1,primary,CN,1227.96,ZJK.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00159,ZHY CN,BMO High Yield US Corporate Bond Hedged to CAD Index ETF,fi_high_yield,fi_high_yield,2,primary,CN,1030.43,ZHY.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00144,FLHY US,Franklin High Yield Corporate ETF,fi_high_yield,fi_high_yield,3,primary,US,1210.0,FLHY,60.0,2021-10-31,cache,selected,passed all checks
+F00104,XSTH CN,iShares 0-5 Year TIPS Bond Index ETF CAD-Hedged,fi_government_inflation,fi_government_inflation,1,primary,CN,1797.77,XSTH.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00333,QTIP CN,Mackenzie US TIPS Index ETF CAD-Hedged,fi_government_inflation,fi_government_inflation,2,primary,CN,275.31,QTIP.NE,60.0,2021-10-31,cache,selected,passed all checks
+F00046,GGOV US,iShares Global Government Bond USD Hedged Active ETF,fi_government_inflation,fi_government_inflation,3,primary,US,4021.29,GGOV,16.0,2025-06-30,cache,skipped,short history: 16 valid returns < 36
+F00344,XGGB CN,iShares Global Government Bond Index ETF CAD Hedged,fi_government_inflation,fi_government_inflation,4,primary,CN,252.32,XGGB.NE,60.0,2021-10-31,cache,selected,passed all checks
+F00152,VBG CN,Vanguard Global ex-U.S. Aggregate Bond Index ETF CAD- hedged,fi_global_em,fi_global_em,1,primary,CN,1098.09,VBG.NE,60.0,2021-10-31,cache,selected,passed all checks
+F00001,BNDX US,Vanguard Total International Bond ETF,fi_global_em,fi_global_em,2,primary,US,82808.98,BNDX,60.0,2021-10-31,cache,selected,passed all checks
+F00859,XEQT CN,iShares Core Equity ETF Portfolio,asset_allocation,asset_allocation,1,primary,CN,16281.18,XEQT.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00873,VEQT CN,Vanguard All-Equity ETF Portfolio,asset_allocation,asset_allocation,2,primary,CN,12437.43,VEQT.TO,60.0,2021-10-31,cache,selected,passed all checks
+F00993,FEQT CN,Fidelity All-in-One Equity ETF,asset_allocation,asset_allocation,3,primary,CN,4185.94,FEQT.NE,54.0,2022-01-31,cache,selected,passed all checks
+F01281,CAGE CN,Avantis CIBC All-Equity Asset Allocation ETF,asset_allocation,asset_allocation,4,primary,CN,737.31,CAGE.TO,7.0,2026-03-31,cache,skipped,short history: 7 valid returns < 36
+F02478,HEQT CN,Global X All-Equity Asset Allocation ETF,asset_allocation,asset_allocation,5,primary,CN,293.44,HEQT.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03058,XRE CN,iShares S&P/TSX Capped REIT Index ETF,real_estate_canada,real_estate_canada,1,primary,CN,707.63,XRE.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03068,ZRE CN,BMO Equal Weight REITs Index ETF,real_estate_canada,real_estate_canada,2,primary,CN,409.4,ZRE.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03073,RIT CN,CI Canadian REIT ETF,real_estate_canada,real_estate_canada,3,primary,CN,258.49,RIT.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03078,CGR CN,iShares Global Real Estate Index ETF,real_estate_global_us,real_estate_global_us,1,primary,CN,192.89,CGR.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03091,TGRE CN,TD Active Global Real Estate Equity ETF,real_estate_global_us,real_estate_global_us,2,primary,CN,67.1,TGRE.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03038,VNQ US,Vanguard Real Estate ETF,real_estate_global_us,real_estate_global_us,3,primary,US,35924.47,VNQ,60.0,2021-10-31,cache,selected,passed all checks
+F02955,CGL CN,iShares Gold Bullion ETF,commodity_precious_physical,commodity_precious_physical,1,primary,CN,2029.54,CGL.TO,60.0,2021-10-31,cache,selected,passed all checks
+F02971,ZGLD CN,BMO Gold Bullion ETF,commodity_precious_physical,commodity_precious_physical,2,primary,CN,1251.99,ZGLD.TO,31.0,2024-03-31,cache,skipped,short history: 31 valid returns < 36
+F02932,SGOL US,abrdn Physical Gold Shares ETF,commodity_precious_physical,commodity_precious_physical,3,primary,US,7190.47,SGOL,60.0,2021-10-31,cache,selected,passed all checks
+F02997,KILO CN,Purpose Gold Bullion Fund,commodity_precious_physical,commodity_precious_physical,4,primary,CN,593.59,KILO.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03009,ZCOM CN,BMO Broad Commodity ETF,commodity_broad_futures,commodity_broad_futures,1,primary,CN,466.8,ZCOM.NE,11.0,2025-11-30,cache,skipped,short history: 11 valid returns < 36
+F02931,PDBC US,Invesco Optimum Yield Diversified Commodity Strategy No K-1 ETF,commodity_broad_futures,commodity_broad_futures,2,primary,US,7770.84,PDBC,60.0,2021-10-31,cache,selected,passed all checks
+F03028,CCOM CN,CI Auspice Broad Commodity Fund,commodity_broad_futures,commodity_broad_futures,3,primary,CN,293.21,CCOM.TO,49.0,2022-09-30,cache,selected,passed all checks
+F02970,AGQ US,ProShares Ultra Silver,commodity_leveraged,commodity_leveraged,1,primary,US,1252.76,AGQ,60.0,2021-10-31,cache,selected,passed all checks
+F03111,XIC CN,iShares Core S&P/TSX Capped Composite Index ETF,supplement_canada_equity,supplement_canada_equity,1,primary,CN,26282.59,XIC.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03113,XIU CN,iShares S&P/TSX 60 Index ETF,supplement_canada_equity,supplement_canada_equity,2,primary,CN,16573.83,XIU.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03112,VCN CN,Vanguard FTSE Canada All Cap Index ETF,supplement_canada_equity,supplement_canada_equity,3,primary,CN,12915.47,VCN.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03114,ZAG CN,BMO Aggregate Bond Index ETF,supplement_canada_bond,supplement_canada_bond,1,primary,CN,13650.49,ZAG.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03115,XBB CN,iShares Core Canadian Universe Bond Index ETF,supplement_canada_bond,supplement_canada_bond,2,primary,CN,7936.59,XBB.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03116,VAB CN,Vanguard Canadian Aggregate Bond Index ETF,supplement_canada_bond,supplement_canada_bond,3,primary,CN,5565.9,VAB.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03117,VBAL CN,Vanguard Balanced ETF Portfolio,supplement_balanced,supplement_balanced,1,primary,CN,4283.67,VBAL.TO,60.0,2021-10-31,cache,selected,passed all checks
+F03118,XBAL CN,iShares Core Balanced ETF Portfolio,supplement_balanced,supplement_balanced,2,primary,CN,2531.21,XBAL.TO,60.0,2021-10-31,cache,selected,passed all checks

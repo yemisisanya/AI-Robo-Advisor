@@ -1,0 +1,13 @@
+field,applicable,definite_pct,likely_pct,unknown_or_name_silent_pct,issuer_verified_n
+asset_class,100,100.0,0.0,0.0,0
+asset_subclass,100,95.0,0.0,5.0,14
+region,92,82.6,10.9,6.5,13
+sector_focus,61,100.0,0.0,0.0,1
+management_style,98,60.2,4.1,35.7,11
+hedge_policy,100,19.0,38.0,43.0,6
+derivatives_indicated,100,28.0,0.0,72.0,6
+leverage_direction,100,1.0,0.0,99.0,1
+rebalancing,95,70.5,0.0,29.5,0
+term_bucket,27,40.7,0.0,59.3,0
+issuer,100,98.0,0.0,2.0,0
+expense_ratio,100,100.0,0.0,0.0,30

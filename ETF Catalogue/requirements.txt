@@ -1,0 +1,11 @@
+# Task 2 ETF catalogue: Python packages
+# Tested with Python 3.13.5. Results also match on Python 3.10 with pandas 2.3.3 (differences below 1e-12).
+pandas==2.2.3
+numpy>=1.26,<3
+matplotlib==3.10.0
+openpyxl>=3.1
+pyyaml>=6.0
+jupyter
+# Needed only when downloading new data (saved files make this unnecessary):
+requests>=2.31      # optional Bank of Canada FX download in Setup
+yfinance>=0.2.40    # Yahoo prices and sector weights, only if a saved file is missing
